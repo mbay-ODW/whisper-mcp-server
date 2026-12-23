@@ -16,8 +16,14 @@ dependencies = [
     "uvicorn>=0.30.0",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
 [project.scripts]
 whisper-mcp-server = "whisper_mcp_server.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/whisper_mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

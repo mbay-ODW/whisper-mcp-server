@@ -23,6 +23,11 @@ Aus Claude-Cowork-Sandboxen erreichst du `*.bay-ram.de` nicht direkt — die Bas
 1. **Statischer Bearer** (`MCP_API_KEY`) — für Claude Desktop / direkte Clients
 2. **JWT via Authelia OIDC Introspection** — für Claude.ai
 
+Ein Token gilt nur, wenn die Introspection es als aktiv meldet **und** es für den eigenen Client
+(`OIDC_CLIENT_ID`) ausgestellt wurde. Tokens anderer Clients desselben Ausstellers werden mit 401 abgelehnt,
+ebenso Refresh-Tokens. Weitere Clients lassen sich über `OIDC_ALLOWED_CLIENT_IDS` (kommagetrennt) zulassen.
+Ohne `MCP_API_KEY` und ohne vollständige OIDC-Angaben startet der Server nicht.
+
 ## Deploy
 
 ```bash
